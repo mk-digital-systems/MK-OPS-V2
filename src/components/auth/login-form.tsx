@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { Loader2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/safe-redirect";
@@ -116,6 +116,12 @@ export function LoginForm() {
             )}
           </div>
           <TurnstileWidget captcha={captcha} />
+          <p className="flex items-start gap-2 text-[12px] leading-5 text-muted-foreground">
+            <ShieldCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              Hesap güvenliğiniz için Cloudflare aracılığıyla otomatik bot kontrolü yapılmaktadır.
+            </span>
+          </p>
           <Button type="submit" className="w-full" disabled={loading || !captcha.ready}>
             {loading && <Loader2 className="animate-spin" />}
             Giriş Yap
